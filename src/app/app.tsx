@@ -1,50 +1,41 @@
-// Uncomment this line to use CSS modules
-// import styles from './app.module.css';
-import NxWelcome from './nx-welcome';
+import Dashboard from './views/dashboard/dashboard';
 
 import { Route, Routes, Link } from 'react-router-dom';
+import HomePage from './views/home-page/home-page';
+import PreviousBookings from './views/dashboard/views/flight-booking/flight-booking-list/previous-bookings';
+import FlightBookingCreate from './views/dashboard/views/flight-booking/flight-booking-detail/create-page';
+//import FlightBookingCreate from './views/dashboard/views/flight-booking/flight-booking-detail/components/customerDetails/oneWayBookingDetails';
 
 export function App() {
   return (
     <div>
-      <NxWelcome title="altius-nx" />
-
-      {/* START: routes */}
-      {/* These routes and navigation have been generated for you */}
-      {/* Feel free to move and update them to fit your needs */}
-      <br />
-      <hr />
-      <br />
-      <div role="navigation">
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/page-2">Page 2</Link>
-          </li>
-        </ul>
-      </div>
       <Routes>
         <Route
           path="/"
           element={
-            <div>
-              This is the generated root route.{' '}
-              <Link to="/page-2">Click here for page 2.</Link>
-            </div>
+            <Dashboard/>       
+          }
+        >
+        <Route
+          path="/"
+          element={
+           < HomePage />
           }
         />
         <Route
-          path="/page-2"
+          path="/previous-bookings"
           element={
-            <div>
-              <Link to="/">Click here to go back to root page.</Link>
-            </div>
+           < PreviousBookings />
           }
         />
+        <Route
+          path="/flight-booking"
+          element={
+           < FlightBookingCreate />
+          }
+        />
+        </Route>
       </Routes>
-      {/* END: routes */}
     </div>
   );
 }
